@@ -17,6 +17,7 @@ public class GenControlSC : MonoBehaviour
     [HideInInspector] SoundSC soundMN;
     [HideInInspector] MainThemeSC mainThemeMN;
     [HideInInspector] RatingSC ratePnl;
+    [SerializeField] GameObject updateNotifyPnl;
 
     public bool isBoostAmount, isBoostRate, isBoostCoin;
     int countdownSpawnRate, countdownSpawnAmount, countdownCoinValueBoost;
@@ -172,5 +173,17 @@ public class GenControlSC : MonoBehaviour
     private int CaculateShowChanceAds()
     {
         return UnityEngine.Random.Range(0, 10);
+    }
+     public void OnShowNotify()
+    {
+        updateNotifyPnl.gameObject.SetActive(true);
+    }
+    public void OnGoesToStore()
+    {
+        if (Application.platform == RuntimePlatform.Android)
+        {
+            Application.OpenURL("https://play.google.com/store/apps/details?id=com.SDSoft.MorpinosEvolution");
+        }
+        else if (Application.platform == RuntimePlatform.IPhonePlayer) { }
     }
 }
