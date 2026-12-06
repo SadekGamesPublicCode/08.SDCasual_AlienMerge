@@ -55,7 +55,7 @@ public class MergeSC : MonoBehaviour
     {
         int tempPosX, tempPosY;
         tempPosX = Random.Range(-3, 3);
-        tempPosY = Random.Range(-5, 5);
+        tempPosY = Random.Range(-3, 5);
         spawnPos = new Vector3(tempPosX, tempPosY, 0);
 
         print("countdownSpawnAmount = " + genCtr.isBoostAmount);

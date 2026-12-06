@@ -15,7 +15,7 @@ public class DataSC : MonoBehaviour
     [HideInInspector] public int pSFX, pTheme;
 
     //Player's data variables
-
+    [HideInInspector] public string pName;
     [HideInInspector] public int pGems, pCoin; //actual in-game currency to buy things
 
 
@@ -72,6 +72,8 @@ public class DataSC : MonoBehaviour
         Debug.Log("in new layer");
         PlayerPrefs.SetInt("HasPlayed", 1);
 
+        PlayerPrefs.SetString("PlayerName", "Alien" + deviceID.ToString());
+
         PlayerPrefs.SetInt("Highscore", 0); //For total overview, leaderboard
         PlayerPrefs.SetInt("Totalscore", 0); //Actual player in-game currency
         PlayerPrefs.SetInt("TotalGems", 0); //Player's PIA currency
@@ -94,6 +96,7 @@ public class DataSC : MonoBehaviour
     }
     private void LoadOldPlayer()
     {
+        pName = PlayerPrefs.GetString("PlayerName");
         pTotalScore = PlayerPrefs.GetInt("Totalscore");
         pGems = PlayerPrefs.GetInt("TotalGems");
         pCoin = PlayerPrefs.GetInt("TotalCoin");
@@ -169,7 +172,11 @@ public class DataSC : MonoBehaviour
     #endregion
 
     #region Data Update
-
+    public void UpdatePlayerName(string name)
+    {
+        PlayerPrefs.SetString("PlayerName", name);
+        pName = PlayerPrefs.GetString("PlayerName");
+    }
     //Economic
     public void UpdateTotalScore(int currencyToPlus)
     {

@@ -102,10 +102,9 @@ public class AdsMN : MonoBehaviour
                 bannerAds.LoadAd();
                 break;
         }
-        Invoke(nameof(ShowBannerAds), 10f); //Show banner automatically from this code
     }
 
-    public void ShowBannerAds() => StartCoroutine(WaitToShowBanner());
+    public void ShowBannerAds() => bannerAds.ShowAd();
 
     public void ShowAds(int adsID)
     {
@@ -119,13 +118,6 @@ public class AdsMN : MonoBehaviour
                 break;
         }
     }
-
-    private IEnumerator WaitToShowBanner()
-    {
-        yield return new WaitForSeconds(20);
-        bannerAds.ShowAd();
-    }
-
     #region AdInfo Rewarded Video
     void RewardedVideoOnLoadedEvent(LevelPlayAdInfo adInfo)
     {
@@ -136,6 +128,7 @@ public class AdsMN : MonoBehaviour
     void RewardedVideoOnAdLoadFailedEvent(LevelPlayAdError error)
     {
         isRewardLoaded = false;
+        LoadAds(3);
         Debug.Log($"[LevelPlaySample] Received RewardedVideoOnAdLoadFailedEvent With Error: {error}");
     }
 
@@ -183,6 +176,7 @@ public class AdsMN : MonoBehaviour
     void InterstitialOnAdLoadFailedEvent(LevelPlayAdError error)
     {
         isInterstialLoaded = false;
+        LoadAds(2);
         Debug.Log($"[LevelPlaySample] Received InterstitialOnAdLoadFailedEvent With Error: {error}");
     }
 
@@ -217,11 +211,13 @@ public class AdsMN : MonoBehaviour
     #region Banner AdInfo
     void BannerOnAdLoadedEvent(LevelPlayAdInfo adInfo)
     {
+        ShowBannerAds();
         Debug.Log($"[LevelPlaySample] Received BannerOnAdLoadedEvent With AdInfo: {adInfo}");
     }
 
     void BannerOnAdLoadFailedEvent(LevelPlayAdError error)
     {
+        LoadAds(4);
         Debug.Log($"[LevelPlaySample] Received BannerOnAdLoadFailedEvent With Error: {error}");
     }
 

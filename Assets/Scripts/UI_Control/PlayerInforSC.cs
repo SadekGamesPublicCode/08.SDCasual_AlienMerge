@@ -18,4 +18,16 @@ public class PlayerInforSC : MonoBehaviour
         pMoney.text = data.pCoin.ToString();
         pGems.text = data.pGems.ToString();
     }
+    public void OnUploadPlayerData()
+    {
+
+    }
+    public void OnGoesToAccountManager()
+    {
+
+    }
+    public void OnClearPlayerPrefs()
+    {
+        data.DataDelete();
+    }
 }

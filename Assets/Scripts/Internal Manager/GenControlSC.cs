@@ -2,12 +2,14 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GenControlSC : MonoBehaviour
 {
     [HideInInspector] public string today;
     [HideInInspector] MenuMN menuCtr;
 
+    [SerializeField] InputField nameEdit;
     [SerializeField] DataSC dataCtr;
     [SerializeField] SettingSC settingCtr;
     [SerializeField] PlayerInforSC inforCtr;
@@ -167,7 +169,7 @@ public class GenControlSC : MonoBehaviour
     {
         if(CaculateShowChanceAds() >= 5)
         {
-            return true;
+                return true;
         }else return false;
     }
     private int CaculateShowChanceAds()
@@ -185,5 +187,11 @@ public class GenControlSC : MonoBehaviour
             Application.OpenURL("https://play.google.com/store/apps/details?id=com.SDSoft.MorpinosEvolution");
         }
         else if (Application.platform == RuntimePlatform.IPhonePlayer) { }
+    }
+    public void OnEditPlayerName()
+    {
+        string tempName;
+        tempName = nameEdit.text.ToString();
+        dataCtr.UpdatePlayerName(tempName);
     }
 }
